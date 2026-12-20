@@ -20,5 +20,15 @@ fn main() {
     assert(r0.ok && r0.matched_bytes == 0 && r0.literal_bytes == 0);
     let r3 = transfer_rsync::compute_delta("abcd", "cdab", 2);
     assert(r3.ok && r3.matched_chunks == 2 && r3.literal_bytes == 0);
+    // diagnostic coverage
+    assert(transfer_rsync::rsync_diagnostic(0) == "ok");
+    assert(transfer_rsync::rsync_diagnostic(1) == "invalid_chunk_size");
+    assert(transfer_rsync::rsync_diagnostic(2) == "basis_exceeds_signature_table");
+    assert(transfer_rsync::rsync_diagnostic(99) == "unknown_rsync_error");
+    assert(transfer_rsync::rsync_diagnostic(-1) == "unknown_rsync_error");
+    // edge coverage
+    let big_basis = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    let e3 = transfer_rsync::compute_delta(big_basis, "AA", 2);
+    assert(!e3.ok && e3.rc == 2 && transfer_rsync::rsync_diagnostic(e3.rc) == "basis_exceeds_signature_table");
     print("E2E OK");
 }
