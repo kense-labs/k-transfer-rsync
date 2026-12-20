@@ -1,6 +1,6 @@
 namespace transfer_rsync;
 import std;
-import .internal.core;
+import .internal.transfer_rsync_core;
 
 struct DeltaSummary {
     ok:             bool = false,
@@ -28,8 +28,8 @@ fn compute_delta(basis: const u8[:], target: const u8[:], chunk_sz: i64) -> Delt
     var weaks:   u64[32] = [0; 32];
     var strongs: u64[32] = [0; 32];
     for i in n_sig {
-        weaks[i] = core::weak_sum(basis, i * chunk_sz, chunk_sz);
-        strongs[i] = core::strong_sum(basis, i * chunk_sz, chunk_sz);
+        weaks[i] = transfer_rsync_core::weak_sum(basis, i * chunk_sz, chunk_sz);
+        strongs[i] = transfer_rsync_core::strong_sum(basis, i * chunk_sz, chunk_sz);
     }
 
     var matched_c: i64 = 0;
@@ -39,10 +39,10 @@ fn compute_delta(basis: const u8[:], target: const u8[:], chunk_sz: i64) -> Delt
     while pos < target.len {
         var hit = false;
         if pos + chunk_sz <= target.len && n_sig > 0 {
-            let w = core::weak_sum(target, pos, chunk_sz);
+            let w = transfer_rsync_core::weak_sum(target, pos, chunk_sz);
             for j in n_sig {
                 if weaks[j] == w {
-                    if core::strong_sum(target, pos, chunk_sz) == strongs[j] {
+                    if transfer_rsync_core::strong_sum(target, pos, chunk_sz) == strongs[j] {
                         hit = true;
                         break;
                     }

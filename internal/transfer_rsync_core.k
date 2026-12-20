@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_rsync_core;
 import std;
 
 // Adler-32-style rolling block checksum
