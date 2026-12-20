@@ -1,6 +1,6 @@
 # k-transfer-rsync
 
-K0504 · 差量同步 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0504 · 差量同步 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 rsync 滚动块摘要差量同步引擎：按固定块大小计算基准指纹与目标比对，统计命中块数、字面量字节及流量节省。
 
@@ -11,7 +11,7 @@ rsync 滚动块摘要差量同步引擎：按固定块大小计算基准指纹�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_rsync;`：
 
 ```sh
-k add kense-labs/k-transfer-rsync --version "^0.1.0"
+k add kense-labs/k-transfer-rsync --version "^0.1.1"
 k lock
 k audit
 ```
