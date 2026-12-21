@@ -10,14 +10,14 @@ struct DeltaSummary {
     literal_bytes:  i64  = 0,
 }
 
-fn rsync_diagnostic(rc: i64) -> const u8[:] {
+inline fn rsync_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_chunk_size"; }
     if rc == 2 { return "basis_exceeds_signature_table"; }
     return "unknown_rsync_error";
 }
 
-fn compute_delta(basis: const u8[:], target: const u8[:], chunk_sz: i64) -> DeltaSummary {
+inline fn compute_delta(basis: const u8[:], target: const u8[:], chunk_sz: i64) -> DeltaSummary {
     if chunk_sz < 2 || chunk_sz > 64 {
         return DeltaSummary { ok: false, rc: 1, .. };
     }
